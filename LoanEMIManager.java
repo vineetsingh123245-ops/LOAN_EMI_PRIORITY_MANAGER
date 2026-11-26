@@ -1,23 +1,13 @@
 import java.io.*;
 import java.util.*;
-
-/**
- * PS 65 - Loan EMI Priority Manager
- * Concepts: PriorityQueue, BST, HashMap (hashing), Sorting, File Handling
- *
- * Tie-breaker: higher priority first; if equal, the earlier submission
- * (smaller sequence number) is processed first (FIFO).
- */
 public class LoanEMIManager {
 
     static final String DATA_FILE = "loan_applications.txt";
-
-    // ---------- Model ----------
     static class LoanApplication {
-        String id, name, status;      // status: PENDING / PROCESSED
+        String id, name, status;      
         long amount;
         int priority;
-        long seq;                     // submission order (tie-breaker)
+        long seq;                     
 
         LoanApplication(String id, String name, long amount, int priority, String status, long seq) {
             this.id = id; this.name = name; this.amount = amount;
@@ -31,7 +21,7 @@ public class LoanEMIManager {
         }
     }
 
-    // ---------- BST keyed by loan amount (duplicates share a node) ----------
+    
     static class BST {
         class Node {
             long key; List<LoanApplication> apps = new ArrayList<>(); Node left, right;
@@ -56,7 +46,7 @@ public class LoanEMIManager {
         }
     }
 
-    // ---------- Manager ----------
+    
     static final Comparator<LoanApplication> QUEUE_ORDER =
         (a, b) -> a.priority != b.priority ? Integer.compare(b.priority, a.priority)
                                            : Long.compare(a.seq, b.seq);
